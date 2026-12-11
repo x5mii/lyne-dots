@@ -38,7 +38,7 @@ Singleton {
     readonly property string matugenConfigPath: Paths.dots + "/.data/matugen/config.toml"
     readonly property string matugenCachePath: Quickshell.env("HOME") + "/.cache/matugen"
 
-    property string currentThemeName: getState("theme.name", "mono")
+    property string currentThemeName: getState("theme.name", "copland")
     property string themeMode: getState("theme.mode", "preset") // "preset" | "auto"
     // The mode picked in Settings: the theme list shows its themes
     property string colorScheme: getState("theme.scheme", "dark") // "dark" | "light"
@@ -144,7 +144,7 @@ Singleton {
             root.colorScheme = root.getState("theme.scheme", "dark");
             // currentThemeName changes when the theme is applied, so a new
             // name from outside (lyne theme set) counts as another theme
-            const name = root.getState("theme.name", "mono");
+            const name = root.getState("theme.name", "copland");
             if (root.isAutoMode) {
                 const wallpaper = root.getState("wallpaper.current", "");
                 if (wallpaper) {

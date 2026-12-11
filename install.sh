@@ -391,7 +391,7 @@ step_wallpaper() {
     fi
     # Fallback to default if .current doesn't exist or points to a missing file
     if [[ -z "$WALLPAPER" || ! -f "$WALLPAPER" ]]; then
-        WALLPAPER="$HOME/.local/wallpapers/themes/mono/lyne-mono-contour.jpg"
+        WALLPAPER="$HOME/.local/wallpapers/themes/copland/lain-entangled.png"
     fi
 
     # A video wallpaper plays from the next login (wallpaper-boot.sh); awww

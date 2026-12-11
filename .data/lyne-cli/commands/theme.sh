@@ -9,7 +9,7 @@ _theme_get_mode() {
 }
 
 _theme_get_name() {
-    jq -r '.theme.name // "mono"' "$STATE_FILE" 2>/dev/null
+    jq -r '.theme.name // "copland"' "$STATE_FILE" 2>/dev/null
 }
 
 _theme_get_scheme() {

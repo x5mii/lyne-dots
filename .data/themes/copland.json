@@ -1,0 +1,78 @@
+{
+  "name": "Copland",
+  "variant": "dark",
+  "custom": true,
+  "seed": {
+    "accent": "#e8e8e8",
+    "scheme": "dark",
+    "exactAccent": true,
+    "tint": 0.3,
+    "neutralHue": null,
+    "vibrance": 0.65,
+    "harmony": 0.25,
+    "overrides": {
+      "palette": {},
+      "terminal": {}
+    }
+  },
+  "palette": {
+    "background": "#191d24",
+    "surface0": "#232831",
+    "surface1": "#2b313a",
+    "surface2": "#414853",
+    "surface3": "#59616e",
+    "text": "#d7dbe2",
+    "textReverse": "#191d24",
+    "subtext": "#b2b8c0",
+    "subtextReverse": "#59616e",
+    "accent": "#e8e8e8",
+    "success": "#65cb79",
+    "warning": "#e9be4f",
+    "error": "#ff777c",
+    "muted": "#5a616d",
+    "greyBlue": "#26364f",
+    "blueDark": "#111419"
+  },
+  "opacity": {
+    "background": 0.9
+  },
+  "hyprland": {
+    "activeBorder": "e8e8e8ff",
+    "inactiveBorder": "59616eaa",
+    "shadowColor": "111419ee"
+  },
+  "terminal": {
+    "background": "#191d24",
+    "foreground": "#d7dbe2",
+    "selectionBackground": "#414853",
+    "selectionForeground": "#d7dbe2",
+    "urlColor": "#00bfdc",
+    "cursor": "#d7dbe2",
+    "cursorTextColor": "#191d24",
+    "activeTabBackground": "#e8e8e8",
+    "activeTabForeground": "#191d24",
+    "inactiveTabBackground": "#2b313a",
+    "inactiveTabForeground": "#5a616d",
+    "activeBorderColor": "#e8e8e8",
+    "inactiveBorderColor": "#2b313a",
+    "color0": "#21272f",
+    "color1": "#fb8083",
+    "color2": "#5ec473",
+    "color3": "#d2a402",
+    "color4": "#75acff",
+    "color5": "#c78ef2",
+    "color6": "#00bfdc",
+    "color7": "#b2b8c0",
+    "color8": "#515864",
+    "color9": "#ff9f9f",
+    "color10": "#77d788",
+    "color11": "#e4b73d",
+    "color12": "#96c0ff",
+    "color13": "#d7a5ff",
+    "color14": "#00d4f4",
+    "color15": "#d7dbe2",
+    "color16": "#fb934d",
+    "color17": "#d14d56"
+  },
+  "wallpaper": "themes/copland/lain-entangled.png"
+}

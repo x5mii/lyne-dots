@@ -32,12 +32,12 @@
         "names": []
     },
     "theme": {
-        "name": "mono",
+        "name": "copland",
         "mode": "preset",
         "scheme": "dark"
     },
     "wallpaper": {
-        "current": "~/.local/wallpapers/themes/mono/lyne-mono-contour.jpg",
+        "current": "~/.local/wallpapers/themes/copland/lain-entangled.png",
         "dynamic": true,
         "favorites": [],
         "pickerPosition": "bottom",

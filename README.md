@@ -1,3 +1,16 @@
+## Personal desktop defaults
+
+This branch uses Copland for the desktop, Inter Light for the interface, and CaskaydiaCove Nerd Font at 11 pt in Kitty. Alt+Tab raises the next window and Alt+Shift+Tab goes back.
+
+| To review or change | Open in VS Code |
+| --- | --- |
+| Starting theme, wallpaper and interface font | [Desktop defaults](.data/quickshell/defaults.json) |
+| Copland colors and background image | [Theme](.data/themes/copland.json) · [Wallpaper](.data/wallpapers/themes/copland/lain-entangled.png) |
+| Terminal font | [Kitty settings](kitty/.config/kitty/kitty.conf) |
+| Window shortcuts | [Hyprland keybindings](hyprland/.config/hypr/conf/keybinds.lua) |
+
+Open the repository folder in VS Code and use **Source Control** to review changes. Commit saves a version locally. Publish Branch sends the personal branch to your fork. The installation link in the upstream README below downloads the original project.
+
 <!-- Images and videos live on the orphan `media` branch (readme/), so cloning
      main stays light. Keybindings: regenerate with
      `lua .data/readme/keybinds.lua README.md`. -->
