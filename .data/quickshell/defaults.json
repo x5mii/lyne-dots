@@ -32,12 +32,12 @@
         "names": []
     },
     "theme": {
-        "name": "tokyonight",
+        "name": "mono",
         "mode": "preset",
         "scheme": "dark"
     },
     "wallpaper": {
-        "current": "~/.local/wallpapers/themes/tokyonight/lyne-tokyonight-contour.jpg",
+        "current": "~/.local/wallpapers/themes/mono/lyne-mono-contour.jpg",
         "dynamic": true,
         "favorites": [],
         "pickerPosition": "bottom",
@@ -150,7 +150,7 @@
         "padding": 6
     },
     "typography": {
-        "font": "CaskaydiaCove Nerd Font",
+        "font": "Inter Light",
         "sizeSmall": 12,
         "sizeNormal": 14,
         "sizeLarge": 16,

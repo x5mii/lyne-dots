@@ -63,6 +63,16 @@ bind("toggle-float",      "Windows", "Toggle floating",    mainMod .. " + SHIFT 
 bind("maximize",          "Windows", "Maximize",           "",                            hl.dsp.window.fullscreen({ mode = "maximized" }))
 bind("fullscreen",        "Windows", "Fullscreen",         mainMod .. " + F",             hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 
+bind("cycle-window-next", "Windows", "Next window", "ALT + Tab", function()
+    hl.dispatch(hl.dsp.window.cycle_next())
+    hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top" }))
+end)
+
+bind("cycle-window-prev", "Windows", "Previous window", "ALT + SHIFT + Tab", function()
+    hl.dispatch(hl.dsp.window.cycle_next({ next = false }))
+    hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top" }))
+end)
+
 -- Super + Tab does what fits the workspace's layout (Settings > Windows >
 -- Tiling): dwindle flips the split, master swaps with the main window,
 -- scrolling cycles the column through scrolling:explicit_column_widths

@@ -11,6 +11,8 @@ FONTS_PACKAGES=(
     "ttf-cascadia-code-nerd" # CaskaydiaCove Nerd Font (terminal/editor)
     "ttf-nerd-fonts-symbols" # Nerd Fonts symbols
 
+    "inter-font" # Inter Light (desktop interface)
+
     # Base Fonts
     "noto-fonts"       # Noto Sans/Serif (fallback)
     "noto-fonts-cjk"   # CJK support (Chinese, Japanese, Korean)
