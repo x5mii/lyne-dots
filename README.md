@@ -1,6 +1,46 @@
-## Personal desktop defaults
+# x5mii’s Hyprland desktop
 
-This branch uses Copland for the desktop, Inter Light for the interface, and CaskaydiaCove Nerd Font at 11 pt in Kitty. Alt+Tab raises the next window and Alt+Shift+Tab goes back.
+A personal Arch Linux desktop built on [caioax’s Lyne](https://github.com/caioax/lyne-dots). I use it for a keyboard-first workflow with a minimal desktop, flexible numbered workspaces, and dedicated spaces for Spotify and WhatsApp. I keep the choices I want on future machines in the `codex/personal-defaults` branch so friends can read, try, and adapt them.
+
+## What this branch adds
+
+- **Copland** is the starting theme, with the included Lain Entangled wallpaper.
+- **Inter Light** is the interface font. Kitty, the terminal, uses CaskaydiaCove Nerd Font at 11 pt.
+- **Alt+Tab** raises the next window. **Alt+Shift+Tab** goes back. **Super+1** through **Super+9** switch workspaces. Super is usually the Windows-logo key.
+
+The reference machine is an Arch desktop with an NVIDIA RTX 3060 and two monitors. A Lenovo laptop is a future test target. Running Linux and Hyprland directly on an M4 Pro MacBook Pro is a longer-term goal. These installation instructions cover an existing Arch Linux PC. A fresh install of this personal branch still needs testing.
+
+## Install on a fresh Arch PC
+
+Start from a regular user account with internet access, Git, and permission to use `sudo` for administrator tasks. If Git is missing, install it with `sudo pacman -S --needed git`. Use a fresh account or machine where `~/.lyne-dots` is available. If Lyne already occupies that folder, keep that installation in place and review this branch in a separate development folder.
+
+**1. Download the personal branch.** The command below creates a hidden folder called `.lyne-dots` in your home directory. Specifying the branch selects this fork’s defaults.
+
+```bash
+git clone --branch codex/personal-defaults https://github.com/x5mii/lyne-dots.git "$HOME/.lyne-dots"
+```
+
+**2. Check the copy you downloaded.** Continue once the clone succeeds. These commands should show `codex/personal-defaults` and the URL for `x5mii/lyne-dots`.
+
+```bash
+cd "$HOME/.lyne-dots"
+git branch --show-current
+git remote get-url origin
+```
+
+**3. Start the installer when ready.** You can read the [installer](install.sh) and its [package lists](.install/packages) first.
+
+```bash
+./install.sh
+```
+
+Select **Fonts** for Inter Light and the terminal font, and **Terminal** for the Kitty configuration. Review the graphics, login screen, reboot, and file replacement choices before confirming. The installer can install system packages and drivers, change your login shell, and link settings into your home folder. It saves displaced configuration files under `~/.lyne-dots-backup/` and its log under `~/.cache/lyne/`. Those file backups cover configuration files only.
+
+After logging into Hyprland, check that Settings shows Copland and Inter Light. Open two windows on the same workspace and try Alt+Tab in both directions. Set monitor positions and scaling for that machine in Settings.
+
+## Find your way around in VS Code
+
+Open the repository folder with **File → Open Folder**. For development, use a separate checkout so you can review edits before they reach your running desktop.
 
 | To review or change | Open in VS Code |
 | --- | --- |
@@ -9,235 +49,13 @@ This branch uses Copland for the desktop, Inter Light for the interface, and Cas
 | Terminal font | [Kitty settings](kitty/.config/kitty/kitty.conf) |
 | Window shortcuts | [Hyprland keybindings](hyprland/.config/hypr/conf/keybinds.lua) |
 
-Open the repository folder in VS Code and use **Source Control** to review changes. Commit saves a version locally. Publish Branch sends the personal branch to your fork. The installation link in the upstream README below downloads the original project.
+Keep reusable defaults in the files above. Keep display layouts and graphics choices local to each device. Review individual files before committing so account credentials, private keys, and personal app sessions stay private.
 
-<!-- Images and videos live on the orphan `media` branch (readme/), so cloning
-     main stays light. Keybindings: regenerate with
-     `lua .data/readme/keybinds.lua README.md`. -->
+## Publish and update
 
-<div align="center">
+In VS Code’s **Source Control** view, inspect each change, stage the files you want, and commit on `codex/personal-defaults`. **Push** sends that commit to your fork. On a machine installed from this branch, `lyne update status --fetch` checks for published changes. When ready, `lyne update` applies them and runs any pending setup changes.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/caioax/lyne-dots/media/readme/logo-dark.svg">
-  <img src="https://raw.githubusercontent.com/caioax/lyne-dots/media/readme/logo-light.svg" alt="lyne-dots" width="150">
-</picture>
-
-# lyne-dots
-
-**A Hyprland desktop for Arch Linux, with a Quickshell shell you set up from its own Settings app.**<br>
-One theme follows the bar, terminal, editor, GTK/Qt apps, Hyprland, Zen Browser and the login screen.
-
-[![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?style=flat-square&logo=archlinux&logoColor=white)](https://archlinux.org) [![Hyprland](https://img.shields.io/badge/Hyprland-0.57-58E1FF?style=flat-square&logo=hyprland&logoColor=white)](https://hypr.land) [![Quickshell](https://img.shields.io/badge/Quickshell-QML-7aa2f7?style=flat-square)](https://quickshell.org) [![License](https://img.shields.io/github/license/caioax/lyne-dots?style=flat-square&color=bb9af7)](LICENSE) [![Last commit](https://img.shields.io/github/last-commit/caioax/lyne-dots?style=flat-square&color=9ece6a)](https://github.com/caioax/lyne-dots/commits) [![Ko-fi](https://img.shields.io/badge/Ko--fi-support-f7768e?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/caioax)
-
-</div>
-
-https://github.com/user-attachments/assets/2af45d15-e9e0-489d-8346-630e7cb265b6
-
-<div align="center">
-
-```bash
-curl -fsSL https://caioax.github.io/lyne-dots/install | bash
-```
-
-[Highlights](#highlights) · [Gallery](#gallery) · [Themes](#themes) · [Install](#install) · [Update](#update) · [Reference](#reference) · [Credits](#credits)
-
-</div>
-
-## Highlights
-
-<table>
-<tr>
-<td width="33%" valign="top">
-
-**A Settings app for everything**<br>
-30 pages: appearance, bar, launcher, dashboard, lock screen, monitors, GPUs, workspaces, keybinds, autostart. Searchable, applied live, in English or Português (Brasil). No config files to edit.
-
-</td>
-<td width="33%" valign="top">
-
-**Themes that reach every app**<br>
-13 presets plus Material You from the wallpaper. Switching fades the shell and Hyprland's borders and recolors kitty, Neovim, GTK/Qt apps, icons, Zen Browser and the login screen.
-
-</td>
-<td width="33%" valign="top">
-
-**Make your own theme**<br>
-Start from a color, a wallpaper or another theme; an OKLCH picker and a live preview do the rest. Wallpapers in the theme's colors are rendered for it.
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-**A shell with templates**<br>
-Bar, launcher, Quick Settings, OSD, lock screen and power menu each come in several styles, previewed in Settings before you pick one. Fonts, opacity, radius, shadows and gaps are yours too.
-
-</td>
-<td valign="top">
-
-**Wallpapers, still or moving**<br>
-Images or videos (mp4, webm, mkv) with a frame rate cap and a pause on battery. A library with favorites, renaming and folder imports, and a picker on <kbd>Super</kbd> + <kbd>B</kbd>.
-
-</td>
-<td valign="top">
-
-**Dashboard and notifications**<br>
-Calendar, weather, system stats and a player with synced lyrics, one swipe apart. A bell in the bar keeps the history, one card per conversation, with do not disturb.
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-**Monitors and workspaces**<br>
-Drag monitors on a map with a keep-or-revert timer, give each monitor its own workspaces, choose which GPU renders on hybrid laptops.
-
-</td>
-<td valign="top">
-
-**Neovim and tmux per project**<br>
-Files you open from any terminal go to the project's one Neovim, and tmux keeps a session per project. Space shows the keys that follow; <code>&lt;leader&gt;fk</code> searches every shortcut.
-
-</td>
-<td valign="top">
-
-**Install once, then update**<br>
-Every question first, then an unattended install with a progress bar. <code>lyne update</code> pulls, syncs your settings and runs migrations; the shell tells you when a release is out and shows what's new.
-
-</td>
-</tr>
-</table>
-
-## Gallery
-
-Every shot below is the same shell, set up differently from Settings. Bar template and position, fonts, opacity, corner radius, gaps, borders, and the style of the launcher, lock screen, OSD, power menu and each bar module all mix freely, so these are only a few of the combinations.
-
-<table>
-<tr>
-<td width="50%"><img src="https://raw.githubusercontent.com/caioax/lyne-dots/media/readme/shell/docked-tokyonight.webp" alt="Tokyo Night"></td>
-<td width="50%"><img src="https://raw.githubusercontent.com/caioax/lyne-dots/media/readme/shell/floating-rose-pine.webp" alt="Rose Pine"></td>
-</tr>
-<tr>
-<td align="center"><sub>Tokyo Night: docked bar with corners, CaskaydiaCove, Dashboard › Media</sub></td>
-<td align="center"><sub>Rose Pine: floating bar at the bottom, JetBrains Mono, rounder corners, the launcher's calculator</sub></td>
-</tr>
-<tr>
-<td width="50%"><img src="https://raw.githubusercontent.com/caioax/lyne-dots/media/readme/shell/islands-catppuccin-mocha.webp" alt="Catppuccin Mocha"></td>
-<td width="50%"><img src="https://raw.githubusercontent.com/caioax/lyne-dots/media/readme/shell/square-gruvbox.webp" alt="Gruvbox"></td>
-</tr>
-<tr>
-<td align="center"><sub>Catppuccin Mocha: islands bar, Iosevka, 75% opacity, thicker borders, Quick Settings</sub></td>
-<td align="center"><sub>Gruvbox: docked bar at the bottom, Mononoki, no gaps or rounding, notifications</sub></td>
-</tr>
-<tr>
-<td width="50%"><img src="https://raw.githubusercontent.com/caioax/lyne-dots/media/readme/shell/floating-catppuccin-latte.webp" alt="Catppuccin Latte"></td>
-<td width="50%"><img src="https://raw.githubusercontent.com/caioax/lyne-dots/media/readme/shell/lock-mono.webp" alt="Mono"></td>
-</tr>
-<tr>
-<td align="center"><sub>Catppuccin Latte: floating bar, Dashboard › Weather</sub></td>
-<td align="center"><sub>Mono: islands bar at the bottom, the lock screen's cards style</sub></td>
-</tr>
-</table>
-
-## Themes
-
-Switch from Settings › Theme, the Quick Settings palette button or `lyne theme set <name>`. Each theme brings its own generated wallpaper; the shots here use wallpapers from the community (see [Credits](#credits)).
-
-<table>
-<tr>
-<td align="center" width="25%"><img src="https://raw.githubusercontent.com/caioax/lyne-dots/media/readme/themes/tokyonight.webp" alt="Tokyo Night"><br><sub>Tokyo Night</sub></td>
-<td align="center" width="25%"><img src="https://raw.githubusercontent.com/caioax/lyne-dots/media/readme/themes/catppuccin-mocha.webp" alt="Catppuccin Mocha"><br><sub>Catppuccin Mocha</sub></td>
-<td align="center" width="25%"><img src="https://raw.githubusercontent.com/caioax/lyne-dots/media/readme/themes/dracula.webp" alt="Dracula"><br><sub>Dracula</sub></td>
-<td align="center" width="25%"><img src="https://raw.githubusercontent.com/caioax/lyne-dots/media/readme/themes/gruvbox.webp" alt="Gruvbox Dark"><br><sub>Gruvbox Dark</sub></td>
-</tr>
-<tr>
-<td align="center" width="25%"><img src="https://raw.githubusercontent.com/caioax/lyne-dots/media/readme/themes/nord.webp" alt="Nord"><br><sub>Nord</sub></td>
-<td align="center" width="25%"><img src="https://raw.githubusercontent.com/caioax/lyne-dots/media/readme/themes/rose-pine.webp" alt="Rose Pine"><br><sub>Rose Pine</sub></td>
-<td align="center" width="25%"><img src="https://raw.githubusercontent.com/caioax/lyne-dots/media/readme/themes/mono.webp" alt="Mono"><br><sub>Mono</sub></td>
-<td align="center" width="25%"><img src="https://raw.githubusercontent.com/caioax/lyne-dots/media/readme/themes/tokyonight-light.webp" alt="Tokyo Night Day"><br><sub>Tokyo Night Day</sub></td>
-</tr>
-<tr>
-<td align="center" width="25%"><img src="https://raw.githubusercontent.com/caioax/lyne-dots/media/readme/themes/catppuccin-latte.webp" alt="Catppuccin Latte"><br><sub>Catppuccin Latte</sub></td>
-<td align="center" width="25%"><img src="https://raw.githubusercontent.com/caioax/lyne-dots/media/readme/themes/gruvbox-light.webp" alt="Gruvbox Light"><br><sub>Gruvbox Light</sub></td>
-<td align="center" width="25%"><img src="https://raw.githubusercontent.com/caioax/lyne-dots/media/readme/themes/nord-light.webp" alt="Nord Light"><br><sub>Nord Light</sub></td>
-<td align="center" width="25%"><img src="https://raw.githubusercontent.com/caioax/lyne-dots/media/readme/themes/rose-pine-dawn.webp" alt="Rose Pine Dawn"><br><sub>Rose Pine Dawn</sub></td>
-</tr>
-<tr>
-<td align="center" width="25%"><img src="https://raw.githubusercontent.com/caioax/lyne-dots/media/readme/themes/mono-light.webp" alt="Mono Light"><br><sub>Mono Light</sub></td>
-<td align="center" valign="middle" width="25%"><b>+ Material You</b><br><sub>colors from your wallpaper<br>(<code>lyne theme auto</code>)</sub></td>
-</tr>
-
-
-A theme sets the colors of:
-
-| Target | What changes |
-| --- | --- |
-| Quickshell | Every panel, with a color fade on switches |
-| Hyprland | Active and inactive borders, shadow (faded too) |
-| kitty | Terminal palette, cursor, tabs |
-| Neovim | The `lyne` colorscheme, sent to running instances |
-| Icons | The icon theme's dark or light variant |
-| GTK / Qt / KDE apps | Colors and light or dark variant |
-| Zen Browser | Toolbars, tabs and menus (`lyne zen enable`) |
-| Login screen | lyne-sddm's colors and wallpaper (`lyne sddm install`) |
-| Wallpaper | The theme's wallpaper (optional) |
-
-Keeping your own kitty or Neovim config (installed without the terminal or editor category)? The shell still writes the colors for them:
-
-- **kitty:** add `include current-theme.conf` to your `~/.config/kitty/kitty.conf`.
-- **Neovim:** copy `nvim/.config/nvim/colors/lyne.lua` and `nvim/.config/nvim/lua/lyne/` into your config and use `colorscheme lyne`; open instances using it follow theme switches.
-
-## Install
-
-**Requirements:** Arch Linux (or a close derivative), a user with `sudo`, and an internet connection.
-
-```bash
-curl -fsSL https://caioax.github.io/lyne-dots/install | bash
-```
-
-It clones the repo into `~/.lyne-dots` (installing `git` if needed) at the latest [release](https://github.com/caioax/lyne-dots/releases), the Stable channel's version, and starts the installer. Prefer to read it first? [`bootstrap.sh`](bootstrap.sh) is short.
-
-The installer asks everything first:
-
-1. **Packages:** pick categories (core, terminal, editor, apps, utils, fonts, quickshell, theming). The shell's own files (Hyprland, Quickshell, `~/.local/`) are always linked; **terminal** also links the kitty, Zsh, tmux and fastfetch configs, **editor** the Neovim one and **theming** the GTK, Qt and KDE ones. Leave a category out and your configs for it stay as they are.
-2. **Graphics:** the GPUs it found; for NVIDIA, the driver (open or 580xx, optionally 32-bit) and its environment. Which GPU renders stays automatic (Settings › Hyprland › Graphics changes it).
-3. **Login screen:** where SDDM is the display manager, whether to install the lyne-sddm theme, which follows your theme and wallpaper.
-4. **Reboot** when done, then a review screen with the packages to link and every file of yours that will be replaced.
-
-After the sudo password (asked once, kept alive), it installs without further questions, with a progress bar and the latest output. Files it replaces go to `~/.lyne-dots-backup/<date>/`; the full log is in `~/.cache/lyne/install-<date>.log`. Changed your mind later? `lyne link nvim` links a package (your files to the backup first) and `lyne unlink nvim` brings yours back.
-
-<details>
-<summary><b>Installer options</b></summary>
-
-| Option | What it does |
-| --- | --- |
-| `--dry-run` | Change nothing: a throwaway HOME and stand-ins for sudo, pacman, yay... |
-| `--answers FILE` | Unattended: answers as `id=value` lines (`categories=`, `nvidia=`, `gpu_order=`, `sddm=`, `reboot=`) |
-| `--packages NAME` | Install one category (`--packages nvidia` installs or fixes the driver) |
-| `--stow-only` | Only link the dotfiles again: the packages linked before (`lyne link` adds others) |
-| `--setup-only` | Only create the local Hyprland files |
-
-More in [.install/README.md](.install/README.md).
-
-</details>
-
-## Update
-
-```bash
-lyne update
-```
-
-Updates the dotfiles, adds new settings to your `state.json` without touching the ones you changed, runs pending migrations (new packages, moved files) and reloads Quickshell. Settings › System › About shows when an update is available and runs it for you.
-
-Two channels, picked in Settings › System › About or with `lyne update channel`:
-
-- **Stable** (default): the newest [release](https://github.com/caioax/lyne-dots/releases).
-- **Latest**: every change as soon as it lands on `main`.
-
-Switching back to Stable never goes back in time: you stay where you are until the next release.
-
-> [!NOTE]
-> Changes you made inside `~/.lyne-dots` are listed first, and you choose to stash them (`git stash pop` brings them back), discard them or cancel. Keep personal changes in `~/.config/hypr/local/` or in Settings, which are not tracked.
+The original Lyne project is the **upstream**. Review its changes separately before bringing them into your personal branch. Once you publish the combined changes to your fork, your other installations can pick them up. [Compare upstream and the personal branch](https://github.com/caioax/lyne-dots/compare/main...x5mii:lyne-dots:codex/personal-defaults)
 
 ## Reference
 
@@ -294,6 +112,8 @@ Every bind below can be changed or turned off in Settings › Hyprland › Keybi
 | <kbd>Super</kbd> + <kbd>Q</kbd> | Close window |
 | <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd> | Toggle floating |
 | <kbd>Super</kbd> + <kbd>F</kbd> | Fullscreen |
+| <kbd>Alt</kbd> + <kbd>Tab</kbd> | Next window |
+| <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>Tab</kbd> | Previous window |
 | <kbd>Super</kbd> + <kbd>Tab</kbd> | Split / swap with main / column width |
 | <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>Tab</kbd> | Previous column width (scrolling) |
 | <kbd>Super</kbd> + <kbd>Ctrl</kbd> + <kbd>Tab</kbd> | Next window layout |
@@ -421,10 +241,6 @@ Partial translations work (untranslated strings show in English). [i18n/README.m
 - [Quickshell](https://quickshell.org), [Hyprland](https://hypr.land), [matugen](https://github.com/InioX/matugen), [awww](https://codeberg.org/LGFae/awww), [cliphist](https://github.com/sentriz/cliphist), [cava](https://github.com/karlstav/cava), [tesseract](https://github.com/tesseract-ocr/tesseract)
 - Weather from [Open-Meteo](https://open-meteo.com); lyrics from [LRCLIB](https://lrclib.net) and NetEase
 - Wallpapers in the screenshots: [rose-pine/wallpapers](https://github.com/rose-pine/wallpapers), [dracula/wallpaper](https://github.com/dracula/wallpaper), [orangci/walls-catppuccin-mocha](https://github.com/orangci/walls-catppuccin-mocha), [linuxdotexe/nordic-wallpapers](https://github.com/linuxdotexe/nordic-wallpapers), [AngelJumbo/gruvbox-wallpapers](https://github.com/AngelJumbo/gruvbox-wallpapers), [D3Ext/aesthetic-wallpapers](https://github.com/D3Ext/aesthetic-wallpapers), [FrenzyExists/wallpapers](https://github.com/FrenzyExists/wallpapers), [dharmx/walls](https://github.com/dharmx/walls); all credit to their artists
-
-## Support
-
-If lyne-dots is useful to you, you can support it on [GitHub Sponsors](https://github.com/sponsors/caioax) or [Ko-fi](https://ko-fi.com/caioax).
 
 ## License
 

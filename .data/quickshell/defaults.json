@@ -17,8 +17,8 @@
             "desktop": "org.kde.dolphin"
         },
         "browser": {
-            "command": "zen-browser",
-            "desktop": "zen"
+            "command": "chromium",
+            "desktop": "chromium"
         }
     },
     "autostart": {
@@ -50,14 +50,14 @@
         "videoFps": 30
     },
     "nightLight": {
-        "enabled": false,
-        "intensity": 0.5
+        "enabled": true,
+        "intensity": 0.6666666666666666
     },
     "bar": {
         "keyboardLayout": "auto",
         "autoHide": false,
         "height": 33,
-        "style": "docked-corners",
+        "style": "islands",
         "position": "top",
         "margin": 8,
         "attachPopups": true,
@@ -67,8 +67,8 @@
         "showWeather": false,
         "showNotifications": true,
         "launcher": {
-            "style": "logo",
-            "icon": "lyne",
+            "style": "compact",
+            "icon": "distro",
             "animate": true,
             "rightClick": "actions",
             "middleClick": "clipboard"
@@ -76,12 +76,12 @@
         "workspaces": {
             "style": "pills",
             "count": 10,
-            "hideEmpty": false,
+            "hideEmpty": true,
             "scroll": true
         },
         "tray": {
             "style": "drawer",
-            "open": false,
+            "open": true,
             "pinned": [],
             "hidden": [],
             "order": [],
@@ -90,7 +90,7 @@
             "tooltips": true
         },
         "quickSettings": {
-            "style": "icons",
+            "style": "pill",
             "batteryPercent": true,
             "bluetoothPercent": true,
             "indicators": {
@@ -110,19 +110,19 @@
         "favorites": [],
         "hidden": [],
         "usage": [],
-        "showDescriptions": true,
+        "showDescriptions": false,
         "rankByUsage": true,
         "rows": 7,
         "style": "spotlight",
-        "position": "bottom",
+        "position": "center",
         "order": "top"
     },
     "cursor": {
-        "theme": "Bibata-Modern-Classic",
+        "theme": "Adwaita",
         "size": 24
     },
     "icons": {
-        "theme": "Tela-blue"
+        "theme": "breeze"
     },
     "dashboard": {
         "visualizer": true,
@@ -136,7 +136,7 @@
         "holidays": "auto"
     },
     "opacity": {
-        "background": 0.9
+        "background": 0.55
     },
     "shadow": {
         "enabled": true,
@@ -145,9 +145,9 @@
     "geometry": {
         "radiusSmall": 5,
         "radius": 10,
-        "radiusLarge": 15,
-        "spacing": 8,
-        "padding": 6
+        "radiusLarge": 8,
+        "spacing": 5,
+        "padding": 3
     },
     "typography": {
         "font": "Inter Light",
@@ -166,7 +166,7 @@
         "themeTransitionLength": "medium"
     },
     "lock": {
-        "style": "center",
+        "style": "wallpaper",
         "showStatus": true,
         "showPower": true,
         "showMedia": true,
@@ -235,8 +235,8 @@
             "force_no_accel": true,
             "repeat_delay": 250,
             "repeat_rate": 25,
-            "kb_layout": "us",
-            "kb_variant": "alt-intl",
+            "kb_layout": "us,ch",
+            "kb_variant": "",
             "kb_options": "",
             "kb_model": "",
             "numlock_by_default": false,
@@ -248,8 +248,17 @@
         }
     },
     "keybinds": {
-        "preset": "vim",
-        "overrides": [],
+        "preset": "both",
+        "overrides": [
+            {
+                "id": "dashboard",
+                "keys": "SUPER + O"
+            },
+            {
+                "id": "dashboard-media",
+                "keys": "SUPER + SHIFT + O"
+            }
+        ],
         "custom": []
     },
     "specials": {
@@ -299,7 +308,7 @@
     },
     "osd": {
         "style": "attached",
-        "position": "bottom",
+        "position": "center",
         "monitor": "focused",
         "timeout": 1500,
         "trigger": "shortcuts",
@@ -328,7 +337,7 @@
     },
     "screenshot": {
         "mode": "region",
-        "action": "save",
+        "action": "copy",
         "folder": "",
         "filename": "Screenshot_%Y-%m-%d_%H-%M-%S",
         "colorFormat": "hex",
